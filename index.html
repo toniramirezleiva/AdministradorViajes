@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#103346"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="192.png"><title>Administrador de viajes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f3;color:#123447;font:16px/1.45 system-ui}header{background:#103346;color:white;padding:16px}main,header div{max-width:880px;margin:auto}h1{font: bold 26px Georgia;margin:6px 0}main{padding:12px}section,details,article{background:white;border-radius:14px;padding:14px;margin:10px 0;overflow-wrap:anywhere}article{border-left:4px solid #148479}summary{cursor:pointer;font-weight:bold;padding:5px}label,small{display:block;margin:6px 0}button,input,select,textarea,a{font:inherit;min-height:44px;border-radius:9px;padding:9px;margin:3px 0;max-width:100%}input,select,textarea{width:100%;border:1px solid #91aaaa;background:white;color:inherit}button,a{background:#dcefeb;border:0;color:#074e49;cursor:pointer;font-weight:600;display:inline-block}button:disabled{opacity:.45}.go{background:#006b60;color:white}.bad{background:#ffede7;color:#973b22}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}h2{font-size:19px;margin:4px 0}p{margin:8px 0}#note{position:sticky;top:0;background:#fff2cf;z-index:2;padding:10px;border-radius:10px;overflow-wrap:anywhere}iframe{width:100%;height:78dvh;border:0}dialog{border:none;border-radius:14px;width:min(95vw,540px)}[hidden]{display:none!important}#lock{float:right}#list small{color:#426473}button:focus-visible{outline:3px solid orange}
+</style>
+<header><div><button id="lock">Cerrar</button><small>CUADERNO DE VIAJE / ADMINISTRACIÓN</small><h1>Mis viajes</h1></div></header>
+<main><div role="status" id="note">Abre una copia cifrada o carga la versión publicada.</div>
+<details><summary>Cómo usar e instalar esta aplicación</summary>
+<p>En iPhone abre esta página en Safari y elige Compartir → Añadir a pantalla de inicio. En Android busca Instalar aplicación en el menú de Chrome.</p>
+<p>La interfaz es pública. La clave permite trabajar con una copia privada. Solo quien tenga permisos de escritura puede publicar. Nunca envíes el token por chat. Usa un dispositivo de confianza.</p>
+<p>Para trabajar sin conexión, guarda primero una copia .viaje. Al importarla podrás editar y exportar. Para publicar directamente abre el viaje desde GitHub con conexión.</p>
+<p>Los cambios se hacen en las tarjetas del administrador. El mapa es una vista previa. Cambiar las alternativas del planificador puede regenerar el itinerario. Los PDF y KML no se reescriben. Después de publicar, importa la copia actual en Windows antes de volver a publicar desde allí.</p></details><section id="login"><label>Repositorio público de GitHub<input id="repo" value="toniramirezleiva/ViajeNavidad2026" autocapitalize="off" spellcheck="false"></label>
+<label>Contraseña del viaje<input type="password" id="pw" autocomplete="off"></label>
+<button class="go" id="fetchTrip">Abrir desde GitHub</button>
+<details><summary>Importar copia o recuperar versión</summary>
+<label>Copia local .viaje<input type="file" id="disk" accept=".viaje"></label><button id="local">Abrir copia local</button>
+<p>Para recuperar una versión usa la contraseña que tenía entonces. Revisa los documentos antes de publicar.</p><button id="versions">Consultar historial de GitHub</button><div id="past"></div></details>
+<small>La edición se realiza en este dispositivo. Para publicar necesitas además un permiso de GitHub. Guarda una copia antes de cerrar.</small></section>
+<div id="work" hidden>
+<section><strong id="dest"></strong><p id="origin"></p><div class="row"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="preview">Ver mapa y agenda</button></div><div id="map"></div></section>
+<details><summary id="docs"></summary><div id="files"></div><label>Añadir documento<input type="file" id="attach"></label></details>
+<details><summary>Guardar copia, cambiar contraseña y publicar</summary>
+<label>Contraseña nueva opcional · mínimo 16 caracteres<input type="password" id="newpw" autocomplete="new-password"></label><input aria-label="Repetir contraseña" type="password" id="repeat" placeholder="Repetir contraseña nueva" autocomplete="new-password">
+<p>El cambio solo se aplica a la copia o publicación que generes. Las versiones anteriores conservan su contraseña.</p><button id="export">Guardar copia cifrada .viaje</button>
+<p>La publicación sustituye la versión de la rama main para toda la familia. Los cambios locales de otros dispositivos pueden quedar desplazados.</p>
+<label>Permiso temporal de GitHub · solo para publicar<input type="password" autocomplete="off" id="token"></label>
+<small>Usa un token de acceso específico para este repositorio con Contents en lectura y escritura. No lo compartas. Se borra del campo al iniciar el envío.</small>
+<button class="go" id="publish">Revisar y publicar</button> <button id="check">Verificar web</button></details>
+<details><summary>Cambios de esta sesión</summary><ol id="log"></ol></details>
+<section><h2>Itinerario</h2><select id="day" aria-label="Día"></select><button id="add">+ Añadir actividad</button><small>Las flechas intercambian horarios. El mapa utiliza las ubicaciones del viaje. Revisa las conexiones y reservas antes de publicar.</small><div id="issues"></div></section>
+<div id="list"></div></div></main>
+<dialog id="editor"><form id="edit"><h2>Actividad</h2><label>Día<select id="date"></select></label><label>Hora<input id="hour" type="time" required></label><label>Nombre<input id="title" maxlength="160" required></label><label>Ubicación del mapa<select id="place"></select></label><label>Notas<textarea rows="3" maxlength="600" id="notes"></textarea></label><p id="err" role="alert"></p><button class="go">Guardar actividad</button> <button type="button" id="cancel">Cancelar</button></form></dialog>
+<script src="app.js"></script></html>
